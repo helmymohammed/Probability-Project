@@ -1,0 +1,40 @@
+using System;
+using System.Linq;
+
+class Program
+{
+    static void Main()
+    {
+        int[] data = {115,182,191,31,196,1099,5,172,10,179,83,21,20,21,186,177,195,193,188,199,62,109,105,183,110};
+
+        Array.Sort(data);
+
+        double Q1 = Percentile(data, 25);
+        double Q3 = Percentile(data, 75);
+        double IQR = Q3 - Q1;
+
+        double lowerBound = Q1 - 1.5 * IQR;
+        double upperBound = Q3 + 1.5 * IQR;
+
+        Console.WriteLine("Outliers:");
+
+        foreach (var x in data)
+        {
+            if (x < lowerBound || x > upperBound)
+                Console.WriteLine(x);
+        }
+    }
+
+    static double Percentile(int[] sortedData, double percentile)
+    {
+        double index = (percentile / 100.0) * (sortedData.Length - 1);
+        int lower = (int)Math.Floor(index);
+        int upper = (int)Math.Ceiling(index);
+
+        if (lower == upper)
+            return sortedData[lower];
+
+        return sortedData[lower] +
+               (sortedData[upper] - sortedData[lower]) * (index - lower);
+    }
+}
